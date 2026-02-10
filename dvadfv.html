@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login form</title>
+
+  <style>
+    /* === Umumiy sahifa dizayni === */
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      font-family: "Poppins", sans-serif;
+    }
+
+    /* === Forma qutisi === */
+    form {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(15px);
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+      width: 330px;
+      color: #fff;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* === Sarlavha === */
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 28px;
+      letter-spacing: 1px;
+    }
+
+    /* === Label va input === */
+    label {
+      display: block;
+      margin-top: 10px;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .input-group {
+      position: relative;
+      margin-top: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      padding-right: 45px; /* 👈 emoji uchun joy */
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-size: 15px;
+      transition: 0.3s;
+      box-sizing: border-box;
+    }
+
+    input:focus {
+      background: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    }
+
+    /* === Emoji tugma (parol ko‘rsatish) === */
+    .emoji-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 22px;
+      color: #fff;
+      transition: transform 0.2s, color 0.3s;
+      padding: 0;
+      line-height: 1;
+    }
+
+    .emoji-btn:hover {
+      transform: translateY(-50%) scale(1.3);
+      color: #00ffcc;
+    }
+
+    /* === Kirish tugmasi === */
+    button[type="submit"] {
+      width: 100%;
+      margin-top: 25px;
+      padding: 12px;
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      border: none;
+      border-radius: 30px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 114, 255, 0.4);
+    }
+
+    button[type="submit"]:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 114, 255, 0.6);
+    }
+
+    ::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+  </style>
+</head>
+<body>
+
+  <form action="">
+    <h2>Login form</h2>
+
+    <label for="name">Login</label>
+    <div class="input-group">
+      <input type="text" name="name" placeholder="Ismingizni kiriting...">
+    </div>
+
+    <label for="password">Parol</label>
+    <div class="input-group">
+      <input type="password" id="password" placeholder="Parolingizni kiriting...">
+      <button type="button" class="emoji-btn" onclick="ishla()">🙈</button>
+    </div>
+
+    <button type="submit">Kirish</button>
+  </form>
+
+  <script>
+    function ishla() {
+      const parolInput = document.getElementById("password");
+      const emojiBtn = document.querySelector(".emoji-btn");
+
+      if (parolInput.type === "password") {
+        parolInput.type = "text";
+        emojiBtn.textContent = "👁️";
+      } else {
+        parolInput.type = "password";
+        emojiBtn.textContent = "🙈";
+      }
+    }
+  </script>
+
+</body>
+</html>

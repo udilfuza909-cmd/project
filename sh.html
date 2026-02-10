@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<title>Agro Header</title>
+
+<style>
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #fff;
+        transition: 0.3s;
+    }
+
+    /* HEADER */
+    .header {
+        width: 100%;
+        padding: 10px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #fff;
+        border-bottom: 1px solid #ddd;
+        position: relative;
+    }
+
+    .left-menu h1 {
+        display: inline-block;
+        margin: 0 15px;
+        font-size: 18px;
+        color: gray;
+        cursor: pointer;
+    }
+
+    /* Telegram */
+    .telegram {
+        color: gray;
+        font-size: 18px;
+        margin-left: 30px;
+    }
+
+    .phone {
+        color: gray;
+        font-size: 18px;
+        margin-left: 30px;
+    }
+
+    /* Kun/Tun toggle */
+    .toggle-btn {
+        width: 45px;
+        height: 22px;
+        background: #ccc;
+        border-radius: 30px;
+        position: relative;
+        cursor: pointer;
+        margin-right: 20px;
+    }
+
+    .toggle-circle {
+        width: 18px;
+        height: 18px;
+        background: white;
+        border-radius: 50%;
+        position: absolute;
+        top: 2px;
+        left: 3px;
+        transition: 0.3s;
+    }
+
+    /* Dark mode active */
+    body.dark {
+        background: #1a1a1a;
+        color: white;
+    }
+
+    body.dark .header {
+        background: #222;
+        border-bottom: 1px solid #444;
+    }
+
+    body.dark h1,
+    body.dark span {
+        color: white;
+    }
+
+    body.dark .toggle-btn {
+        background: #4CAF50;
+    }
+
+    body.dark .toggle-circle {
+        left: 23px;
+    }
+
+    /* Til tanlash */
+    .lang-box {
+        position: relative;
+        margin-right: 20px;
+    }
+
+    .lang-selected {
+        padding: 7px 15px;
+        border: 1px solid #bbb;
+        border-radius: 5px;
+        cursor: pointer;
+        background: #fff;
+    }
+
+    .lang-list {
+        display: none;
+        position: absolute;
+        top: 40px;
+        background: #fff;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        overflow: hidden;
+        z-index: 10;
+    }
+
+    .lang-list div {
+        padding: 8px 15px;
+        cursor: pointer;
+        background: #fff;
+    }
+
+    .lang-list div:hover {
+        background: #efefef;
+    }
+
+    body.dark .lang-list div {
+        background: #333;
+        color: white;
+    }
+    body.dark .lang-selected {
+        background: #333;
+        color: white;
+        border-color: #555;
+    }
+    .tarviz {
+      width: 100%;
+      height: 250px;
+      filter: revert-layer;
+
+    }
+
+    .agro {
+      width: 5%;
+      top: 20%;
+      position: absolute;
+      left: 13%;
+      border-radius: 20px;
+    }
+
+    .AGROSTAR {
+      position: absolute;
+      top: 28%;
+      left: 9.5%;
+      color: white;
+      font-size: 29px;
+    }
+    .mirzachol {
+      position: absolute;
+      top: 33%;
+      left: 11.5%;
+      font-size: 20px;
+      color: orange;
+    }
+
+    .search-box{
+    width:45%;
+    display:flex;
+}
+
+.search-box input{
+    width:100%;
+    padding:14px 25px;
+    border:none;
+    outline:none;
+    background:#fff;
+    border-radius:50px 0 0 50px;
+    font-size:16px;
+}
+
+.search-box button{
+    width:70px;
+    border:none;
+    background:#02a025;
+    border-radius:0 50px 50px 0;
+    cursor:pointer;
+    font-size:24px;
+    color:white;
+}
+
+  .right-icons{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.icon-box{
+    width:45px;
+    height:45px;
+    border:2px solid rgba(255,255,255,0.7);
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:20px;
+    color:#fff;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.icon-box:hover{
+    transform:scale(1.15);
+}
+
+  
+      *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* ======== HEADER ======== */
+.nav-header{
+    height: 100px;
+    background: linear-gradient(to bottom, #00a82d, #009925);
+    padding: 14px 40px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container{
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Mobil menyu ikonkasi */
+.menu-toggle{
+    display: none;
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+}
+
+/* ======== MENYU ======== */
+.nav-menu{
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.nav-menu a{
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.nav-menu a:hover{
+    color: #fffc00;
+    transform: translateY(-2px);
+}
+
+/* Dropdown belgi */
+.dropdown::after{
+    content: " ▼";
+    font-size: 12px;
+}
+
+/* ======== KATALOG TUGMASI ======== */
+.katalog-btn{
+  height: 70px;
+  width: 150px;
+    background: rgba(255,255,255,0.15);
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 2px solid rgba(255,255,255,0.3);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    text-decoration: none;
+}
+
+.katalog-btn:hover{
+    background: rgba(255,255,255,0.25);
+    border-color: white;
+}
+
+.icon{
+    font-size: 24px;
+}
+
+/* ======== MOBIL FORMAT ======== */
+@media (max-width: 992px){
+
+    .menu-toggle{
+        display: block;
+    }
+
+    .nav-menu{
+        order: 3;
+        width: 100%;
+        flex-direction: column;
+        background: #008c24;
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 10px;
+        display: none;
+    }
+
+    .nav-menu.active{
+        display: flex;
+    }
+
+    .nav-menu a{
+        font-size: 18px;
+        padding: 10px 0;
+    }
+}
+
+
+    .tarvi {
+      position: absolute;
+      top: 80%;
+      width: 40%;
+      left: 3%;
+    }
+
+    .qovun {
+      width: 25%;
+      left: 75%;
+      position: absolute;
+      height: 93%;
+    }
+
+    .btn-batafsil{
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #00b227;           /* Yorqin yashil */
+    padding: 10px 22px;
+    border-radius: 30px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 150, 0, 0.4);
+    transition: 0.2s;
+}
+
+.btn-batafsil:hover{
+    background: #00c82f;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 150, 0, 0.5);
+}
+
+    .agro-cards{
+      position: absolute;
+      top: 150%;
+    width:100%;
+    padding:80px 0;
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:nowrap;
+}
+
+.card{
+    width:230px;
+    height:290px;
+    padding:25px;
+    border-radius:15px;
+    background:white;
+    box-shadow:0 8px 25px rgba(0,0,0,0.15);
+    text-align:center;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.icon{
+    font-size:55px;
+    margin-bottom:10px;
+    color:#2196f3;
+}
+
+.card-title{
+    font-size:18px;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+.card-desc{
+    font-size:14px;
+    color:#555;
+}
+
+.uzun  {
+  position: absolute;
+  top: 210%;
+  width: 100%;
+  height:320%;
+}
+
+.shomurodov {
+      position: absolute;
+      top: 310%;
+      left: 5%;
+      width: 100%;
+      max-width: 310px;        /* Eng tor qilib oldik */
+      background: white;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+      text-align: center;
+    }
+
+    .shomurodov img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .shomurodo {
+      padding: 28px 20px 35px;   /* Pastdan ko'proq joy qoldirdik → uzunroq ko'rinish */
+    }
+
+    .shomurod {
+      font-size: 14px;
+      color: #2e7d32;
+      margin: 0 0 15px 0;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .shomuro {
+      font-size: 24px;
+      font-weight: 800;
+      color: #1b5e20;
+      line-height: 1.35;
+      margin: 0 0 25px 0;
+    }
+
+    .shomur {
+      font-size: 20px;
+      color: #2e7d32;
+      margin: 0 0 35px 0;
+      font-weight: 600;
+    }
+
+    .btn {
+      width: 30%;
+      background: #4caf50;
+      color: white;
+      font-size: 19px;
+      font-weight: bold;
+      padding: 16px 50px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(76, 175, 80, 0.35);
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #43a047;
+      transform: translateY(-4px);
+      box-shadow: 0 12px 25px rgba(76, 175, 80, 0.45);
+    }
+
+    .btn:active {
+
+      transform: translateY(0);
+    }
+
+    .shamshodbek {
+      position: absolute;
+      top: 310%;
+      left: 5%;
+      width: 100%;
+      max-width: 310px;        /* Eng tor qilib oldik */
+      background: white;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+      text-align: center;
+    }
+
+    .shamshodbe img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .shamshodb {
+      padding: 28px 20px 35px;   /* Pastdan ko'proq joy qoldirdik → uzunroq ko'rinish */
+    }
+
+    .shamshod {
+      font-size: 14px;
+      color: #2e7d32;
+      margin: 0 0 15px 0;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .shamsho {
+      font-size: 24px;
+      font-weight: 800;
+      color: #1b5e20;
+      line-height: 1.35;
+      margin: 0 0 25px 0;
+    }
+
+    .shamsh {
+      font-size: 20px;
+      color: #2e7d32;
+      margin: 0 0 35px 0;
+      font-weight: 600;
+    }
+
+    .shams {
+      background: #4caf50;
+      color: white;
+      font-size: 19px;
+      font-weight: bold;
+      padding: 16px 50px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(76, 175, 80, 0.35);
+      transition: all 0.3s ease;
+    }
+
+    .shams:hover {
+      background: #43a047;
+      transform: translateY(-4px);
+      box-shadow: 0 12px 25px rgba(76, 175, 80, 0.45);
+    }
+
+    .shams:active {
+      transform: translateY(0);
+    }
+
+
+    .card1, .card2, .card3, .card4 {
+    position: absolute;
+    width: 22%;
+    height: 75%;
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+/* joylashuv */
+.card1 { left: 5%;  top: 90%; }
+.card2 { left: 30%; top: 90%; }
+.card3 { left: 55%; top: 90%; }
+.card4 { left: 80%; top: 90%; }
+
+/* rasm */
+.card1 img, .card2 img, .card3 img, .card4 img {
+    width: 100%;
+    height: 33%;
+    border-radius: 10px;
+}
+
+/* tekst */
+.card1 h3, .card2 h3, .card3 h3, .card4 h3 {
+    color: green;
+    font-size: 22px;
+    margin: 10px 0;
+}
+.card1 p, .card2 p, .card3 p, .card4 p {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1b5e20;
+    margin-bottom: 12px;
+    line-height: 1.3;
+}
+
+.card1 span, .card2 span, .card3 span, .card4 span {
+    display: block;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+/* button */
+.card1 button, .card2 button, .card3 button, .card4 button {
+    background: green;
+    color: #fff;
+    border: none;
+    width: 40%;
+    padding: 8px 0;
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+  
+
+       .contact-bar {
+      padding: 40px 20px;
+      background-color: #2c2f36;
+      text-align: center;
+    }
+
+    .contact-items {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 80px;
+      flex-wrap: wrap;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 220px;
+    }
+
+    .icon {
+      width: 70px;
+      height: 70px;
+      background-color: #00c1a2;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(0, 193, 162, 0.3);
+    }
+
+    .icon img {
+      width: 36px;
+      height: 36px;
+      filter: brightness(0) invert(1);
+    }
+
+    .contact-item h3 {
+      margin: 0 0 12px 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .contact-item p,
+    .contact-item a {
+      margin: 4px 0;
+      font-size: 15px;
+      color: #b0b3b8;
+      text-decoration: none;
+      line-height: 1.5;
+    }
+
+    .contact-item a:hover {
+      color: #00c1a2;
+    }
+
+    @media (max-width: 768px) {
+      .contact-items {
+        gap: 50px;
+      }
+      .icon {
+        width: 60px;
+        height: 60px;
+      }
+      .icon img {
+        width: 30px;
+        height: 30px;
+      }
+    }
+  
+        .partners {
+      padding: 80px 40px;
+      text-align: center;
+      
+    }
+
+    .title {
+      font-size: 42px;
+      font-weight: 800;
+      color: #00ff9d;
+      text-shadow: 0 0 15px rgba(0, 255, 157,  rocket);
+      margin-bottom: 70px;
+    }
+
+    .partners-list {
+      position: absolute;
+      left: 60%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;        /* Hammasi chap tomonga */
+      gap: 55px;                            /* Elementlar orasidagi masofa */
+      max-width: 500px;
+      margin-left: 15%;                    /* O‘ngga surish – rasmga o‘xshash joylashuv */
+    }
+
+    .partner {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .partner img {
+      width: 95px;
+      height: auto;
+    }
+
+    .partner span {
+      font-size: 20px;
+      color: #b0b3b8;
+      font-weight: 500;
+    }
+
+    /* Mobil uchun */
+    @media (max-width: 768px) {
+      .title { font-size: 32px; margin-bottom: 50px; }
+      .partners-list { margin-left: 10%; gap: 40px; }
+      .partner img { width: 80px; }
+      .partner span { font-size: 18px; }
+    }
+
+    .btn-email {
+      padding: 14px 32px;
+      background-color: #e0e0e0;
+      color: #333;
+      font-weight: 600;
+      font-size: 17px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: all 0.3s ease;
+    }
+
+    /* Asosiy yashil tugma – Obuna bo'lish */
+    .btn-subscribe {
+      padding: 14px 40px;
+      background: linear-gradient(135deg, #00ff88, #00cc70);
+      color: #000;
+      font-weight: 700;
+      font-size: 18px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 255, 136, 0.4);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-subscribe::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: 0.7s;
+    }
+
+    .btn-subscribe:hover::before {
+      left: 100%;
+    }
+
+    .btn-subscribe:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0, 255, 136, 0.5);
+    }
+
+    .btn-subscribe:active {
+      transform: translateY(-1px);
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+    <!-- Chap taraf -->
+    <div data-aos="fade-down" class="left-menu">
+        <h1>Yordam</h1>
+        <h1>Qo'llab-quvvatlash</h1>
+        <h1>Bog'lanish</h1>
+
+        <span class="telegram">@agrostar_support_bot</span>
+        <span class="phone">Bog'lanish uchun: +998 (99) 967-30-30</span>
+    </div>
+
+    <!-- O'ng taraf -->
+    <div style="display: flex; align-items: center;">
+
+        <!-- KUN / TUN tugmasi -->
+        <div class="toggle-btn" id="themeToggle">
+            <div class="toggle-circle"></div>
+        </div>
+
+        <!-- Til tanlash -->
+        <div class="lang-box">
+            <div class="lang-selected" id="langSelected">UZ ▾</div>
+            <div class="lang-list" id="langList">
+                <div onclick="setLang('UZ')">🇺🇿 Uzbek</div>
+                <div onclick="setLang('RU')">🇷🇺 Russian</div>
+                <div onclick="setLang('EN')">🇬🇧 English</div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+    
+    <img class="tarviz" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXc_P7LsmAT4m3jpR-Bq-qOOwLx4-AWLKeziO15T7QoH4ArxYte8gxycG6usUojT6wLZE&usqp=CAU">
+
+    <img class="agro" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQb9AfZ8BIVk2uEYY2YbreGoBFfBxUm61p1A8KzacZtAhCEwwwX82T0ChL0rZOZrj2PpBU&usqp=CAU">
+    <h1 class="AGROSTAR">AGROSTAR</h1>
+    <h2 class="mirzachol">Mirzacho'la</h2>
+
+ <div style="position: absolute;  top: 25%; left: 28%; " class="search-box">
+        <input type="text" placeholder="Qidiruv — Nima izlayapsiz?">
+        <button>🔍</button>
+    </div>
+
+     <div style=" position: absolute; top: 25%; left: 80%; color: blue; " class="right-icons">
+        <div class="icon-box">🔀</div>
+        <div class="icon-box">❤️</div>
+        <div class="icon-box">🛒</div>
+    </div>
+ <div data-aos="fade-right" class="left-menu"> 
+    <header class="nav-header">
+    <div class="nav-container">
+        
+        <!-- Mobil menyu tugmasi -->
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+        <!-- Katalog tugmasi -->
+        <a href="#" class="katalog-btn">
+            <span style="height: 0%;" class="icon">☰</span> Katalog
+        </a>
+
+        <!-- Asosiy menyu -->
+        <nav class="nav-menu" id="navMenu">
+            <a href="#" class="dropdown">Bosh sahifa</a>
+            <a href="#">Biz haqimizda</a>
+            <a href="#">Bizning xizmatlar</a>
+            <a href="#">Yangiliklar</a>
+            <a href="#">Investorlar uchun</a>
+            <a href="#">SI</a>
+            <a href="#">Bog‘lanish</a>
+        </nav>
+</div>
+    </div>
+</header>
+  
+    <div data-aos="fade-right">
+
+<img class="tarvi" src="https://aniq.uz/photos/news/EtZdbyjQUAOEqtD.jpeg">
+</div>
+  
+
+
+<h1 style="position: absolute; left: 45%; font-size: 25px;  ">QISHLOQ HO'JALIGIBING <br> AGROMALL USULI</h1>
+
+  <h2 style="position: absolute; left: 45%; top: 75%; font-size: 55px; color: gray; ">MIRZACHO'L <br> AGROSTAR <br> TARVUZLARI  </h2>
+
+  <h3 style=" position: absolute; top: 112%; left: 45%; font-size: 15px;color: gray; ">bizning ishimiz qishloq xo'jaligi qiymat zanjiri soxalarini <br> bog'lash orqali savdo oqimini va imkoniyatlarni <br> o'zgartirish yaxshilaydi</h3>
+
+
+
+  <img  class="qovun" src="https://odam.uz/upload/media/entries/2017-08/07/1052-3-6c8e34f59404b04546e1494828aa6917.jpg">
+
+  <button style="position: absolute;left: 77%; border-radius: 15px; background:  #7CFC00;
+; top: 67%; color: white; font-size: 20px;  width: 10%;height: 10%; ">CHegirma <br> 25%</button>
+
+
+      <h1 style=" position: absolute; left: 90%; top: 66%; font-size: 25px; color: #7CFC00; ">MAXSUS <br> TAKLIF </h1>
+<h1 style="position: absolute; top: 125%; left: 82%; color: white; ">mirzacho'l <br> qovunlari va <br> tarvunlari</h1>
+
+
+  <a style="position: absolute; top: 147%; left: 83%; " href="#" class="btn-batafsil">
+    🛒 Batafsil
+</a>
+
+        <button style=" position: absolute; top: 130%; border-radius: 1000px; left: 58%; width: 5%; height: 60px; background:  #7CFC00;  ">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button style="position: absolute;  cursor: pointer; top: 130%; border-radius: 1000px; left: 65%; width: 5%; height: 60px; background:  #7CFC00; ">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <button style="position: absolute; cursor: pointer; border-radius: 25px;  height: 60px; top: 125%; left: 45%;   background:  #7CFC00; width: 10%;">Mxsulotlarni <br> Ko'rish</button>
+
+        
+        <div class="agro-cards">
+
+    <div class="card">
+        <div class="icon">🌍</div>
+        <div class="card-title">Eksport</div>
+        <div class="card-desc">Mahsulotlarni <br> xalqaro <br> yetkazib <br> berish.</div>
+    </div>
+
+    <div class="card">
+        <div class="icon">🌱</div>
+        <div class="card-title">Urug‘ va Ko‘chatlar</div>
+        <div class="card-desc">Sertifikatlangan <br> urug‘ va <br> ko‘chatlar.</div>
+    </div>
+
+    <div class="card">
+        <div class="icon">🍀</div>
+        <div class="card-title">Sertifikat</div>
+        <div class="card-desc">Rasmiy<br> sertifikat va <br>sifat<br> kafolati.</div>
+    </div>
+
+    <div class="card">
+        <div class="icon">🍃</div>
+        <div class="card-title">Yashil Texnologiya</div>
+        <div class="card-desc">Barqaror <br> va  ekologik <br> yechimlar.</div>
+    </div>
+
+    <div class="card">
+        <div class="icon">🚜</div>
+        <div class="card-title">Agro Sayohatlar</div>
+        <div class="card-desc">Fermer <br> xo‘jaliklariga <br> tur va <br> sayohatlar.</div>
+    </div>
+
+    <div class="card">
+        <div class="icon">⭐</div>
+        <div class="card-title">Mirzacho‘l Agrostar</div>
+        <div class="card-desc">shonchli <br> agro <br> hamkoringiz.</div>
+    </div>
+
+</div>
+        
+        <img class=" uzun " src="https://geografiya.uz/uploads/posts/2017-06/1498708556_qovun-va-tarvuz-e1498583929444.jpg">
+
+        <h1 style="position: absolute;  top: 217%; left: 38%; color: white; " >Bizning Hizmatlar</h1>
+
+
+        <button style=" position: absolute;  cursor: pointer; top: 215%; border-radius: 1000px; left: 3%; width: 5%; height: 60px; background:  #7CFC00;  ">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button style="position: absolute;  cursor: pointer; top: 215%; border-radius: 1000px; left:90%; width: 5%; height: 60px; background:  #7CFC00; ">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+           
+         <button style="position: absolute; top: 250%; width: 35%; height: 26%; left: 10%; border-radius: 20px;"></button>
+
+         <button style="position: absolute;  top: 250%; width: 35%; height: 25%; left: 50%; border-radius: 20px;"></button>
+
+         <img style="position: absolute;d width: 13%; left: 10%; height: 25%; top: 250.4%; border-radius: 20px; " src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRw2jB2sSVCsMtd0zXX7cvxZKeNQ8w14bz8-G7aYk5PEt6cFAxw332mbXEoaSKhD8PBISo&usqp=CAU">
+
+         <img style="position: absolute; width: 13%; left: 50.3%; height: 24.5%; top: 250.4%; border-radius: 20px; " src="https://api.cabinet.smart-market.uz/uploads/images/ff80818102e7cf535517f5ab">
+
+
+         <h1 style="position: absolute; left: 29%; font-size: 17px; top: 250.4%;   ">O'quv kurslari Siminarlar <br> va Tredenglar</h1>
+
+         <h1 style="position: absolute; left: 70%; font-size: 25px; top: 250.4%;   ">Agroyurizm</h1>
+
+         <button style="position: absolute; width: 13%; height: 5%; cursor: pointer; border-radius: 10px; left: 30%; background: green; color: white;  top: 266%;   ">Batafsil malumot olish</button>
+
+         <button style="position: absolute; width: 13%; height: 5%; cursor: pointer; border-radius: 10px; left: 70%; background: green; color: white;  top: 266%;   ">Batafsil malumot olish</button>
+
+         <h1 style="position: absolute; left: 37%; font-size: 30px; top: 285%; color: white; "> Barcha Mutahasislar</h1>
+
+         <h1 style="position: absolute; color: green; left:30%; font-size: 15px; top: 292%; color: white; "> Mirzacho‘l AgroStar tomonidan taklif etilayotgan barcha mahsulotlar — sifat<br>, ekologik tozalik  va innovatsion yondashuv uyg‘unligidir. Har bir mahsulot fermerlar<br> va mijozlar ehtiyojlariga mos tarzda ishlab chiqilgan.</h1>
+
+           <!-- 1-CARD -->
+<!-- 1-CARD -->
+
+<!-- 1-CARD -->
+<div data-aos="fade-right" style="position: absolute; left: 1%; height: 560px;" class="shomurodov">
+    <img style="height: 37%;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2qaieMM9QAICnfQRzg7gHhuuMJ2Cl7XmLlQ&s" alt="Yulduz tarvuz">
+    <div class="shomurodo">
+      <p class="shomurod">“Yulduz” tarvuz navi</p>
+      <p class="shomuro">Erta pishar, yorqin qizil,<br>10–12 kg gacha bo‘lgan...</p>
+      <p class="shomur">O‘rtacha 10-12 kg</p>
+      <button style="width: 40%; background: green; color: white; border-radius: 15px; font-size: 25px; height: 40px;">Batafsil</button>
+    </div>
+</div>
+
+<!-- 2-CARD -->
+<div data-aos="fade-up" style="position: absolute; left: 27%; height: 560px; width:23%;" class="shamshodbek">
+    <img style="height: 37%; width: 100%;" src="https://www.qrstat.uz/images/News/2022/Avgust/qawin.jpg" alt="Yulduz tarvuz">
+    <div class="shamshodbe">
+      <p style="color: green;" class="shamshodb">“Mirzacho‘l oltin” qovuni</p>
+      <p style="font-size: 24px; font-weight: 800; color: #1b5e20; line-height: 1.35; margin: 0 0 25px 0;" class="shamshod">
+       Yengil sarg‘ish <br> po‘stli, juda xushbo‘y <br> va bozor ta...
+      </p>
+      <p class="shamsho">O‘rtacha 10-13 kg</p>
+      <button style="background: green; color: white; width: 36%; border-radius: 15px;" class="shamsho">Batafsil</button>
+    </div>
+</div>
+
+<!-- 3-CARD -->
+<div data-aos="fade-up" style="position: absolute; left: 52%; height: 560px; width:23%;" class="shamshodbek">
+    <img style="height: 37%; width: 100%;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5CRckIvtxPm2OAZyLNaadIddR6aN9CP58tw&s" alt="Yulduz tarvuz">
+    <div class="shamshodbe">
+      <p style="color: green;" class="shamshodb">“Samarqand shakar” qovuni</p>
+      <p style="font-size: 24px; font-weight: 800; color: #1b5e20; line-height: 1.35; margin: 0 0 25px 0;" class="shamshod">
+        Shirin, uzoq <br> saqlanadigan, eksportga mos qovun <br> nav...
+      </p>
+      <p class="shamsho">O‘rtacha 10-12 kg</p>
+      <button style="background: green; color: white; width: 36%; border-radius: 15px;" class="shamsho">Batafsil</button>
+    </div>
+</div>
+
+<!-- 4-CARD -->
+<div data-aos="fade-left" style="position: absolute; left: 76%; height: 560px; width:23%;" class="shamshodbek">
+    <img style="height: 37%; width: 100%;" src="https://api.cabinet.smart-market.uz/uploads/images/ff808181ec1e84cef798e091" alt="Yulduz tarvuz">
+    <div class="shamshodbe">
+      <p style="color: green;" class="shamshodb">“Mirzacho‘l” tarvuz</p>
+      <p style="font-size: 24px; font-weight: 800; color: #1b5e20; line-height: 1.35; margin: 0 0 25px 0;" class="shamshod">
+       12–14 kg gacha <br> yetiluvchi, shirin va <br> suvli tarvuz...
+      </p>
+      <p class="shamsho">O‘rtacha 10-12 kg</p>
+      <button style="background: green; color: white; width: 36%; border-radius: 15px;" class="shamsho">Batafsil</button>
+    </div>
+</div>
+
+    
+    <h1 style="position: absolute; top: 405%;color: white; left: 33%; ">Mirzacho‘l AgroStar yangiliklari</h1>
+
+    <h1 style="position: absolute; top: 415%;color: green; left: 20%; font-size: 20px; ">  Mirzacho‘l AgroStar — bu global hamjamiyat bo‘lib, muloqot, ma’lumot almashinuvi va <br> axborot-kommunikatsiya texnologiyalaridan samarali foydalanishni targ‘ib qiladi.</h1>
+
+
+   <!-- 1-CARD -->
+<div data-aos="fade-right" style="position: absolute; top: 435%; left: 4%; height: 600px;" class="card1">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6nSoN54cT_GbIpWk9sxDme_rNagk3lO4NgknDf26lZXpNZmH_3uIYLkdwUYqdDyoHfbQ&usqp=CAU" alt="">
+    <p style="text-align: center; font-size: 28px; font-weight: 700; color: #444;">
+        “Mirzacho‘l<br>
+        AgroStar — yangi<br>
+        sug‘orish tizimini<br>
+        is...”
+    </p>
+
+    <p style="text-align: center; font-size: 24px; font-weight: 600; color: green; line-height: 1.4;">
+        “AgroStar<br>
+        kompaniyasi<br>
+        Mirzacho‘l tumanida<br>
+        yangi tomchilatib<br>
+        sug‘orish tizimini i...”
+    </p>
+
+    <button>Batafsil</button>
+</div>
+
+
+<!-- 2-CARD -->
+<div data-aos="fade-up" style="position: absolute; top: 435%; left: 27%; height: 570px;" class="card2">
+    <img src="https://st3.depositphotos.com/1004713/14988/i/450/depositphotos_149889242-stock-photo-farmer-with-freshly-picked-vegetables.jpg" alt="">
+    <p style="text-align:center; font-size:28px; font-weight:700; color:#3d3d3d; line-height:1.3;">
+      “Mirzacho‘l AgroStar — yangi <br>
+      sug‘orish tizimini is...”
+    </p>
+
+    <p style="text-align:center; font-size:22px; font-weight:600; color:#25a825; line-height:1.4;">
+      “AgroStar kompaniyasi <br>
+      Mirzacho‘l tumanida <br>
+      yangi tomchilatib <br>
+      sug‘orish tizimini i...”
+    </p>
+
+    <button>Batafsil</button>
+</div>
+
+
+<!-- 3-CARD -->
+<div data-aos="fade-up" style="position: absolute; top: 435%; left: 50%; height: 600px;" class="card3">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6nSoN54cT_GbIpWk9sxDme_rNagk3lO4NgknDf26lZXpNZmH_3uIYLkdwUYqdDyoHfbQ&usqp=CAU" alt="">
+    <p style="text-align: center; font-size: 28px; font-weight: 700; color: #444;">
+        “Mirzacho‘l<br>
+        AgroStar — yangi<br>
+        sug‘orish tizimini<br>
+        is...”
+    </p>
+
+    <p style="text-align: center; font-size: 24px; font-weight: 600; color: green; line-height: 1.4;">
+        “AgroStar<br>
+        kompaniyasi<br>
+        Mirzacho‘l tumanida<br>
+        yangi tomchilatib<br>
+        sug‘orish tizimini i...”
+    </p>
+
+    <button>Batafsil</button>
+</div>
+
+
+<!-- 4-CARD -->
+<div data-aos="fade-left" style="position: absolute; top: 435%; left: 73%; height: 600px;" class="card4">
+    <img style="width: 100%;" src="https://st3.depositphotos.com/1004713/14988/i/450/depositphotos_149889242-stock-photo-farmer-with-freshly-picked-vegetables.jpg" alt="">
+
+    <p style="text-align:center; font-size:28px; font-weight:700; color:#3d3d3d; line-height:1.3;">
+      “Mirzacho‘l AgroStar — yangi <br>
+      sug‘orish tizimini is...”
+    </p>
+
+    <p style="text-align:center; font-size:22px; font-weight:600; color:#25a825; line-height:1.4;">
+      “AgroStar kompaniyasi <br>
+      Mirzacho‘l tumanida <br>
+      yangi tomchilatib <br>
+      sug‘orish tizimini i...”
+    </p>
+
+    <button>Batafsil</button>
+</div>
+
+
+</div>
+
+  
+  <button style="position: absolute; left: 0%; top: 530%; background: #333333; width: 100%; height: 150%; "></button>
+
+
+       <div style="position: absolute; top: 540%; left: 5%; " class="contact-bar">
+    <div class="contact-items">
+      
+      <!-- Manzil -->
+      <div class="contact-item">
+        <div class="icon">
+          <img src="https://img.icons8.com/ios-filled/50/ffffff/marker.png" alt="Location">
+        </div>
+        <h3>Manzil</h3>
+        <p>Paxtakor tumani, Buyuk<br>ipak yo‘li mfy, 39</p>
+        <p>Toshkent-Termiz<br>avtomagistrali yo‘li bo‘yidagi<br>40-uy</p>
+      </div>
+
+      <!-- Email -->
+      <div class="contact-item">
+        <div class="icon">
+          <img src="https://img.icons8.com/ios-filled/50/ffffff/secured-letter.png" alt="Email">
+        </div>
+        <h3>Elektron pochta</h3>
+        <p><a href="mailto:info@mirzacholagrostars.uz">info@mirzacholagrostars.uz</a></p>
+      </div>
+
+      <!-- Telefon -->
+      <div class="contact-item">
+        <div class="icon">
+          <img src="https://img.icons8.com/ios-filled/50/ffffff/phone.png" alt="Phone">
+        </div>
+        <h3>Telefon</h3>
+        <p><a href="tel:+998999673030">+998 99 967 30 30</a></p>
+        <p><a href="tel:+998903102723">+998 90 310 27 23</a></p>
+      </div>
+
+      <!-- Veb-sayt -->
+      <div class="contact-item">
+        <div class="icon">
+          <img src="https://img.icons8.com/ios-filled/50/ffffff/globe.png" alt="Website">
+        </div>
+        <h3>Veb-sayt</h3>
+        <p><a href="https://www.mirzacholagrostars.uz" target="_blank">www.mirzacholagrostars.uz</a></p>
+      </div>
+
+    </div>
+  </div>
+
+    <h1 style="position: absolute; top: 600%; left: 5%; font-size: 25px; color: green; ">Yangiliklar byulleteni</h1>
+    <h1 style="position: absolute; top: 600%; left: 30%;font-size: 25px; color: green; ">Ijtimoiy tarmoqlar</h1>
+    <h1 style="position: absolute; top: 600%; left: 56%;font-size: 25px; color: green; ">Tezkor havolalar</h1>
+    <h1 style="position: absolute; top: 600%; left: 80%;font-size: 25px; color: green; "> Hamkorlarimiz</h1>
+
+    <h1 style="position: absolute;top: 609%; font-size: 15px; left: 6%; color: grey;  "> </h1>
+
+
+    <h1 style="position: absolute;top: 609%; font-size: 20px; left: 4%; color: grey;  ">Mirzacho'l AgroStar yangiliklari, <br> va foydali agro maslahatlarni <br> birinchi bo‘lib oling!</h1>
+
+    <h1 style="position: absolute;top: 609%; font-size: 20px; left: 35%; color: grey;  "> Telegram <br> Facebook <br>
+ Instagram!</h1>
+
+    <h1 style="position: absolute;top: 609%; font-size: 16px; left: 59%; color: grey;  "> Bosh sahifaBiz <br> haqimizda <br>  
+ Yangiliklar <br>
+ Investorlar uchun <br>
+ Bog'lanish <br>
+ Mahsulotlar</h1>
+
+    
+
+
+       <section style="position: absolute;top: 595%; font-size: 15px;  width: 100%; " class="partners">
+
+    <div class="partners-list">
+
+      <div class="partner">
+        <img style=" width: 15%; border-radius: 20px; " src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR11HVUu0tHJ9collFAuey6pY3PpsbIwmGAmA&s" alt=" ">
+        <span>Uzagrostars holding</span>
+      </div>
+
+      <div class="partner">
+        <img  style=" width: 15%; border-radius: 20px;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMNIkziZrRGAjALFr7zvUHJj6orifVbQb_dW2qKwlnIHx9duJ1pknzDax52U-2MhB68ls&usqp=CAU" alt="   ">
+        <span>Milliy bank</span>
+      </div>
+
+      <div  class="partner">
+        <img  style=" width: 15%; border-radius: 20px;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMaUNpRrYx8_N-jOj5B3Kn5DgU8XZBJyj-tQ&s" alt=" ">
+        <span>Akis</span>
+      </div>
+
+      <div class="partner">
+        <img  style=" width: 15%; border-radius: 20px;" src="https://qccglobal.com/wp-content/uploads/2024/02/QCC-global-logo.webp" alt=" ">
+        <span>QCC</span>
+      </div>
+
+    </div>
+  </section>
+
+  <button style="position: absolute; top: 640%; left: 10%; " class="btn-subscribe">Obuna bo'lish</button>
+
+  <button style="position: absolute;left: 0%; top: 665%; width: 100%;   height: 15%; background: green; "></button>
+
+  <h1 style="position: absolute; color: green; top: 670%; left: 3%; font-size: 25px; color: white; "> MIRZACHO'L - AGRO STAR</h1>
+
+   <h1 style="position: absolute;  color: green; color: white; top: 670%; left: 50%; font-size: 20px; "> Sayt test rejimida ishlamoqda. Yaratuvchi:Murodov Og'abek</h1>
+
+<script>
+
+    // KUN/TUN (Light/Dark)
+    document.getElementById("themeToggle").onclick = function () {
+        document.body.classList.toggle("dark");
+    };
+
+    // TIL TANLASH
+    document.getElementById("langSelected").onclick = function () {
+        document.getElementById("langList").style.display =
+            document.getElementById("langList").style.display === "block"
+            ? "none"
+            : "block";
+    };
+
+    function setLang(lang) {
+        document.getElementById("langSelected").innerHTML = lang + " ▾";
+        document.getElementById("langList").style.display = "none";
+    }
+
+</script  >
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init();
+</script>
+
+
+
+</body>
+</html>

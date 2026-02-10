@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Chiroyli O Effekt</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    font-family: monospace;
+    background: #020617;
+    color: #00ff99;
+  }
+
+  /* Orqa fon rasmi */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSumj6EqFyxYMkJpgD4wVgMW8tF26o2fellyA&s') center/cover no-repeat;
+    filter: brightness(0.4) blur(1px); /* rasmdan yorqinlik kamayadi va fokus belgilar uchun */
+    z-index: -1;
+  }
+
+  /* Markazdagi O harfi */
+  #mainO {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 220px;
+    font-weight: bold;
+    color: #7CFC00; /* yorqin yashil */
+    z-index: 5;
+    text-shadow: 0 0 30px #7CFC00, 0 0 60px #adff2f, 0 0 90px #00ff7f;
+  }
+
+  /* Tushadigan belgilar */
+  .fallingChar {
+    position: absolute;
+    font-weight: bold;
+    user-select: none;
+    pointer-events: none;
+    text-shadow: 0 0 6px #7CFC00, 0 0 10px #adff2f;
+  }
+</style>
+</head>
+<body>
+
+<h1 id="mainO"></h1>
+
+<script>
+let chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=[]{}|;:",.<>?/`~';
+let falling = [];
+let canvasWidth = window.innerWidth;
+let canvasHeight = window.innerHeight;
+
+// Yangi belgi yaratish
+function createChar() {
+    const span = document.createElement('span');
+    span.classList.add('fallingChar');
+    span.textContent = chars[Math.floor(Math.random() * chars.length)];
+    span.style.left = Math.random() * canvasWidth + 'px';
+    span.style.top = '-20px';
+    span.style.fontSize = 14 + Math.random() * 20 + 'px'; 
+    span.style.opacity = 0.5 + Math.random() * 0.5;
+    
+    // Rang gradient bilan tasodifiy qilish
+    const colors = ['#7CFC00', '#adff2f', '#00ff7f', '#32cd32'];
+    span.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+    document.body.appendChild(span);
+    falling.push({el: span, speed: 2 + Math.random() * 3});
+}
+
+// Belgilarni harakatlantirish
+function animate() {
+    falling.forEach((obj, index) => {
+        let top = parseFloat(obj.el.style.top);
+        top += obj.speed;
+        obj.el.style.top = top + 'px';
+
+        if (top > canvasHeight) {
+            obj.el.remove();
+            falling.splice(index, 1);
+        }
+    });
+    requestAnimationFrame(animate);
+}
+
+// Tezroq tushadigan belgilar
+setInterval(createChar, 50);
+animate();
+
+// Ekran o‘lchami o‘zgarganda
+window.addEventListener('resize', () => {
+    canvasWidth = window.innerWidth;
+    canvasHeight = window.innerHeight;
+});
+</script>
+
+</body>
+</html>

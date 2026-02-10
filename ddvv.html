@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Random Phone Generator</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top left, #020617, #0f172a);
+      font-family: 'Poppins', sans-serif;
+      color: #f1f5f9;
+    }
+    .card {
+      width: 360px;
+      padding: 28px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.05);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+    h1 {
+      margin-bottom: 20px;
+      font-size: 24px;
+      background: linear-gradient(90deg,#60a5fa,#34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .phone-display {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .slot {
+      width: 40px;
+      height: 55px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: inset 0 -4px 10px rgba(0,0,0,0.4);
+    }
+    .code {
+      width: 75px;
+      font-weight: 600;
+      color: #34d399;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg,#60a5fa,#34d399);
+      color: #0f172a;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button:hover { transform: scale(1.05); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    #status {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    /* 🔔 Bildirishnoma stili */
+    .notification {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: linear-gradient(90deg,#22c55e,#16a34a);
+      color: white;
+      padding: 12px 18px;
+      border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(-20px);
+      animation: slideIn 0.6s ease forwards;
+    }
+    @keyframes slideIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes slideOut {
+      to {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>📱 Tasodifiy raqam</h1>
+
+    <div class="phone-display" id="phoneDisplay">
+      <div class="slot code" id="slot-code">+998</div>
+      <div class="slot" data-pos="0">0</div>
+      <div class="slot" data-pos="1">0</div>
+      <div class="slot" data-pos="2">0</div>
+      <div class="slot" data-pos="3">0</div>
+      <div class="slot" data-pos="4">0</div>
+      <div class="slot" data-pos="5">0</div>
+      <div class="slot" data-pos="6">0</div>
+      <div class="slot" data-pos="7">0</div>
+      <div class="slot" data-pos="8">0</div>
+    </div>
+
+    <button id="spinBtn">Aylantirish</button>
+    <button id="copyBtn">Nusxalash</button>
+
+    <div id="status">Tugatish: Aylanish davomida tugma o‘chiriladi.</div>
+  </div>
+
+  <script>
+    (function(){
+      const spinBtn = document.getElementById('spinBtn');
+      const copyBtn = document.getElementById('copyBtn');
+      const slots = Array.from(document.querySelectorAll('.slot[data-pos]'));
+      const status = document.getElementById('status');
+
+      const operatorCodes = ['90','91','93','94','95','97','98','99'];
+      const randInt = (min, max) => Math.floor(Math.random()*(max-min+1))+min;
+
+      function generatePhone() {
+        const code = operatorCodes[randInt(0, operatorCodes.length-1)];
+        let rest = '';
+        for(let i=0;i<7;i++) rest += randInt(0,9);
+        return { code, digits: (code + rest).split('') };
+      }
+
+      function showNotification(text) {
+        const note = document.createElement('div');
+        note.className = 'notification';
+        note.textContent = text;
+        document.body.appendChild(note);
+
+        setTimeout(()=>{
+          note.style.animation = 'slideOut 0.6s ease forwards';
+          setTimeout(()=>note.remove(), 600);
+        }, 3000);
+      }
+
+      function spinOnce() {
+        spinBtn.disabled = true;
+        status.textContent = 'Aylanish...';
+
+        const {code, digits:finalDigits} = generatePhone();
+        document.getElementById('slot-code').textContent = '+998 ' + finalDigits.slice(0,2).join('');
+
+        const durations = slots.map((_,i)=>1000 + i*100 + Math.random()*300);
+        slots.forEach((slot, idx) => {
+          const start = Date.now();
+          const interval = setInterval(()=>{
+            slot.textContent = randInt(0,9);
+            if (Date.now() - start >= durations[idx]){
+              clearInterval(interval);
+              slot.textContent = finalDigits[idx];
+            }
+          }, 50 + Math.random()*30);
+        });
+
+        const maxDur = Math.max(...durations);
+        setTimeout(()=>{
+          slots.forEach((slot, idx)=>{ slot.textContent = finalDigits[idx]; });
+          spinBtn.disabled = false;
+          status.textContent = '✅ Raqam tayyor!';
+        }, maxDur + 100);
+      }
+
+      spinBtn.addEventListener('click', spinOnce);
+      copyBtn.addEventListener('click', ()=>{
+        const codeText = document.getElementById('slot-code').textContent.trim();
+        const digits = slots.map(s=>s.textContent).join('');
+        const formatted = `${codeText} ${digits.slice(0,2)} ${digits.slice(2,5)} ${digits.slice(5,7)} ${digits.slice(7,9)}`;
+        navigator.clipboard.writeText(formatted).then(()=>{
+          status.textContent = '📋 Nusxalandi: ' + formatted;
+          showNotification(`📞 ${formatted}`);
+          setTimeout(()=>status.textContent='Tugatish: Aylanish davomida tugma o‘chiriladi.',3000);
+        });
+      });
+
+      slots.forEach(s=>s.textContent='0');
+    })();
+  </script>
+</body>
+</html>

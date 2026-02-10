@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>alicode student</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css"> 
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style type="text/css">
+    * {
+  scroll-behavior: smooth;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #1b2350, #0b1220);
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* HEADER */
+header {
+  padding: 20px 60px;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #7c5cff;
+}
+
+.menu {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.menu a {
+  color: #cfd3ff;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.menu .btn {
+  padding: 10px 18px;
+  background: linear-gradient(to right, #2563EB, #D946EF);
+  border-radius: 6px;
+  color: white;
+}
+
+/* HERO */
+.hero {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px 60px;
+  gap: 40px;
+}
+
+.hero-text {
+  width: 50%;
+}
+
+.hero-text h1 {
+  
+  margin-top: -15%;
+  font-size: 50px;
+  line-height: 1.2;
+}
+
+.hero-text p {
+
+  color: #cfd3ff;
+  margin: 20px 0;
+  line-height: 1.6;
+}
+
+.hero img {
+  width: 45%;
+  max-width: 500px;
+  height: auto;
+  margin: 0;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .hero-text,
+  .hero img {
+    width: 100%;
+  }
+
+  .hero img {
+    max-width: 300px;
+  }
+
+  .hero-text h1 {
+    font-size: 28px;
+  }
+}
+
+
+/* SERVICES */
+.services {
+  padding: 80px 60px;
+  text-align: center;
+}
+
+.services h2 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #cfd3ff;
+  margin-bottom: 50px;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 30px;
+  border-radius: 16px;
+}
+
+.icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.purple { background: #6d5dfc; }
+.red    { background: #ff6b6b; }
+.blue   { background: #4dabf7; }
+.green  { background: #51cf66; }
+.pink   { background: #e599f7; }
+.violet { background: #845ef7; }
+
+/* SECTION */
+.section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 80px 60px;
+  flex-wrap: wrap;
+}
+
+.section img {
+  width: 40%;
+}
+
+.text-box {
+  width: 45%;
+}
+  
+.text-box h1 {
+  margin-top: -33%;
+  margin-left: -19%;
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.text-box p {
+  margin-left: -19%;
+  color: #cfd3ff;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/* TEAM */
+.team {
+  padding: 80px 60px;
+  text-align: center;
+}
+
+.team h1 {
+  margin-bottom: 40px;
+}
+
+.liverpool {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+}
+
+.player {
+  background: #101744;
+  padding: 25px;
+  border-radius: 20px;
+}
+
+.player img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+
+/* SUBSCRIBE */
+.subscribe-box {
+  margin: 80px auto;
+  width: 80%;
+  padding: 30px;
+  border-radius: 20px;
+  background: #1b1f4a;
+  text-align: center;
+}
+
+.subscribe-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.subscribe-form input {
+  flex: 1;
+  padding: 14px;
+  border-radius: 30px;
+  border: none;
+}
+
+.subscribe-form button {
+  padding: 14px 28px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(to right, #2563EB, #D946EF);
+  color: white;
+}
+
+/* FOOTER */
+footer {
+  padding: 60px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+}
+
+footer h3 {
+  margin-bottom: 10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+  .hero-text, .hero img, .section img, .text-box {
+    width: 100%;
+  }
+  .section {
+    flex-direction: column;
+    text-align: center;
+  }
+  .menu {
+    justify-content: center;
+    gap: 20px;
+  }
+  .subscribe-form {
+    flex-direction: column;
+  }
+}
+  </style>  
+</head>
+<body>
+
+<header data-aos="fade-down" data-aos-duration="1200">
+  <div class="navbar">
+    
+    <div class="logo" data-aos="zoom-in" data-aos-delay="200">
+      ⚡ <span>Zone</span>
+    </div>
+
+    <div class="menu">
+      <a href="#" data-aos="fade-down" data-aos-delay="300">Home</a>
+      <a href="#" data-aos="fade-down" data-aos-delay="400">About</a>
+      <a href="#" data-aos="fade-down" data-aos-delay="500">Service</a>
+      <a href="#" data-aos="fade-down" data-aos-delay="600">Blog</a>
+      <a class="btn" data-aos="zoom-in-left" data-aos-delay="700">Contact</a>
+    </div>
+
+  </div>
+</header>
+
+
+<section class="hero">
+  <div class="hero-text"
+       data-aos="fade-right"
+       data-aos-duration="1200"
+       data-aos-delay="100">
+
+    <h1
+      data-aos="fade-up"
+      data-aos-delay="200">
+      Virtual Reality <br> Business Solutions
+    </h1>
+
+    <p
+      data-aos="fade-up"
+      data-aos-delay="350">
+      We have over 15 years experience in business consulting arena <br>
+      We have over 15 years experience in business consulting arena
+    </p>
+
+    <button
+      class="btn"
+      style="margin-left: 5%; width: 20%; height: 28px; border: none; color:white; border-radius: 7px;
+             background: linear-gradient(to right,#2563EB, #D946EF);"
+      data-aos="zoom-in"
+      data-aos-delay="500">
+      Join
+    </button>
+  </div>
+
+  <img
+    src="bola.png"
+    alt=""
+    style="width: 60%; margin-top: -10%;"
+    data-aos="fade-left"
+    data-aos-duration="1200"
+    data-aos-delay="300"
+    data-aos-easing="ease-in-out">
+</section>
+
+
+<section class="services" data-aos="fade-up">
+  <h2 data-aos="fade-down" data-aos-delay="100">Our Service</h2>
+  <p class="subtitle" data-aos="fade-down" data-aos-delay="200">
+    We turn information into actionable insights.
+  </p>
+
+  <div class="service-grid">
+    <div class="card" data-aos="zoom-in" data-aos-delay="100">
+      <div class="icon purple">📦</div>
+      <h3>Order</h3>
+      <p>Lorem ipsum dolor sit amet. sit amet.<br>Lorem ipsum dolor sit amet.</p>
+    </div>
+
+    <div class="card" data-aos="zoom-in" data-aos-delay="250">
+      <div class="icon red">📊</div>
+      <h3>Assistant</h3>
+      <p>Lorem ipsum dolor sit amet. sit amet.<br>Lorem ipsum dolor sit amet.</p>
+    </div>
+
+    <div class="card" data-aos="zoom-in" data-aos-delay="400">
+      <div class="icon blue">💡</div>
+      <h3>Crypto</h3>
+      <p>Lorem ipsum dolor sit amet. sit amet.<br>Lorem ipsum dolor sit amet.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="services" style="margin-top: -10%;" data-aos="fade-up">
+  <div class="service-grid">
+
+    <div class="card" data-aos="flip-left" data-aos-delay="100">
+      <div class="icon purple">📦</div>
+      <h3>Order</h3>
+      <p>Lorem ipsum dolor sit amet. sit amet.<br>Lorem ipsum dolor sit amet.</p>
+    </div>
+
+    <div class="card" data-aos="flip-left" data-aos-delay="250">
+      <div class="icon red">📊</div>
+      <h3>Assistant</h3>
+      <p>Lorem ipsum dolor sit amet. sit amet.<br>Lorem ipsum dolor sit amet.</p>
+    </div>
+
+    <div class="card" data-aos="flip-left" data-aos-delay="400">
+      <div class="icon blue">💡</div>
+      <h3>Crypto</h3>
+      <p>Lorem ipsum dolor sit amet. sit amet.<br>Lorem ipsum dolor sit amet.</p>
+    </div>
+
+  </div>
+</section>
+
+
+
+<section class="section">
+  <img data-aos="flip-left" data-aos-delay="400" src="x.png" alt="">
+  <div data-aos="flip-left" data-aos-delay="400" class="text-box">  
+    <h1>We complete every projects</h1>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+  Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    <button style="margin-left: -18%; width: 40%; height: 28px; border: 100px; border-radius: 7px; color: white; background:  linear-gradient(to right,#2563EB, #D946EF) ; " >Read Move</button>
+  </div>
+</section>
+
+<section class="section">
+  <div class="text-box">
+    <h1 data-aos="flip-left" data-aos-delay="400" style="margin-left: 10%;">Extra care as customer </h1>
+    <p data-aos="flip-left" data-aos-delay="400" style=" margin-left: 10%;">Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    <button style="margin-left: 10%; width: 40%; height: 28px; border: 100px; border-radius: 7px; color: white; background:  linear-gradient(to right,#2563EB, #D946EF) ; ">Read Move</button>
+  </div>
+  <img data-aos="flip-left" data-aos-delay="400" style=" width: 40%; margin-top: -5; " src="san.png" alt="">
+</section>
+
+<section data-aos="flip-left" data-aos-delay="400" class="team">
+  <h1>Meet Our Team</h1>
+  <div class="liverpool">
+    <div class="player">
+      <img src="https://i.pravatar.cc/150?img=32" alt="">
+      <h3>Ronaldo <br> <span style="color: gray;">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span></h3>
+    </div>
+    <div class="player">
+      <img src="https://i.pravatar.cc/150?img=12" alt="">
+      <h3>Benzema <br> <span style="color: gray;">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span></h3>
+    </div>
+    <div class="player">
+      <img src="https://i.pravatar.cc/150?img=5" alt="">
+      <h3>Beel <br> <span style="color: gray;">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span></h3>
+    </div>
+    <div class="player">
+      <img src="https://i.pravatar.cc/150?img=47" alt="">
+      <h3> <br> <span style="color: gray;">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span></h3>
+    </div>
+  </div>
+</section>
+
+<div data-aos="flip-left" data-aos-delay="400" class="subscribe-box">
+  <h2>Subscribe</h2>
+  <form class="subscribe-form">
+    <input type="email" placeholder="Enter email">
+    <button>Subscribe</button>
+  </form>
+</div>
+
+<footer data-aos="flip-left" data-aos-delay="400">
+  <div>
+    <h3>Zone</h3>
+    <p>Boom-bam-biddy-bop,
+Supercali <br>fragilistic-pop,
+Even when the code <br> won’t load,
+This meme will never stop 😄</p>
+  </div>
+  <div>
+    <h3>Service</h3>
+    <p>Boom-bam-biddy-bop,
+Supercali <br>fragilistic-pop,
+Even when the code <br> won’t load,
+This meme will never stop 😄</p>
+   
+  </div>
+  <div>
+    <h3>Company</h3>
+    <p>Boom-bam-biddy-bop,
+Supercali <br>fragilistic-pop,
+Even when the code <br> won’t load,
+This meme will never stop 😄</p>
+    
+  </div>
+</footer>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+    once: true,        // faqat 1 marta ishlaydi
+    duration: 1000,    // animatsiya vaqti
+    easing: 'ease-in-out',
+    offset: 120
+  });
+</script>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+</body>
+</html>
